@@ -4,38 +4,38 @@
 		"generator" : 
 		{
 			"multiConfig" : false,
-			"name" : "Ninja"
+			"name" : "Unix Makefiles"
 		},
 		"paths" : 
 		{
-			"cmake" : "/usr/bin/cmake",
-			"cpack" : "/usr/bin/cpack",
-			"ctest" : "/usr/bin/ctest",
-			"root" : "/usr/share/cmake"
+			"cmake" : "/opt/homebrew/bin/cmake",
+			"cpack" : "/opt/homebrew/bin/cpack",
+			"ctest" : "/opt/homebrew/bin/ctest",
+			"root" : "/opt/homebrew/share/cmake"
 		},
 		"version" : 
 		{
-			"isDirty" : true,
+			"isDirty" : false,
 			"major" : 4,
-			"minor" : 0,
-			"patch" : 3,
-			"string" : "4.0.3-dirty",
+			"minor" : 2,
+			"patch" : 1,
+			"string" : "4.2.1",
 			"suffix" : ""
 		}
 	},
 	"objects" : 
 	[
 		{
-			"jsonFile" : "codemodel-v2-9f211cd7855b2a6399e6.json",
+			"jsonFile" : "codemodel-v2-4036ced914bdd9bed002.json",
 			"kind" : "codemodel",
 			"version" : 
 			{
 				"major" : 2,
-				"minor" : 8
+				"minor" : 9
 			}
 		},
 		{
-			"jsonFile" : "cache-v2-ebc08f572d2ce30af1fa.json",
+			"jsonFile" : "cache-v2-9c347b4bd50137051bb4.json",
 			"kind" : "cache",
 			"version" : 
 			{
@@ -44,7 +44,7 @@
 			}
 		},
 		{
-			"jsonFile" : "cmakeFiles-v1-ef78d8a8b0d40721edd1.json",
+			"jsonFile" : "cmakeFiles-v1-417750010022629a26a5.json",
 			"kind" : "cmakeFiles",
 			"version" : 
 			{
@@ -53,7 +53,7 @@
 			}
 		},
 		{
-			"jsonFile" : "toolchains-v1-7b68aaacf515a2a9f3b3.json",
+			"jsonFile" : "toolchains-v1-0f3a65bbc7b07038af55.json",
 			"kind" : "toolchains",
 			"version" : 
 			{
@@ -90,7 +90,7 @@
 				"responses" : 
 				[
 					{
-						"jsonFile" : "cache-v2-ebc08f572d2ce30af1fa.json",
+						"jsonFile" : "cache-v2-9c347b4bd50137051bb4.json",
 						"kind" : "cache",
 						"version" : 
 						{
@@ -99,16 +99,16 @@
 						}
 					},
 					{
-						"jsonFile" : "codemodel-v2-9f211cd7855b2a6399e6.json",
+						"jsonFile" : "codemodel-v2-4036ced914bdd9bed002.json",
 						"kind" : "codemodel",
 						"version" : 
 						{
 							"major" : 2,
-							"minor" : 8
+							"minor" : 9
 						}
 					},
 					{
-						"jsonFile" : "toolchains-v1-7b68aaacf515a2a9f3b3.json",
+						"jsonFile" : "toolchains-v1-0f3a65bbc7b07038af55.json",
 						"kind" : "toolchains",
 						"version" : 
 						{
@@ -117,7 +117,7 @@
 						}
 					},
 					{
-						"jsonFile" : "cmakeFiles-v1-ef78d8a8b0d40721edd1.json",
+						"jsonFile" : "cmakeFiles-v1-417750010022629a26a5.json",
 						"kind" : "cmakeFiles",
 						"version" : 
 						{
