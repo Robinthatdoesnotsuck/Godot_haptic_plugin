@@ -43,6 +43,11 @@
 			}
 		]
 	},
+	"codemodelVersion" : 
+	{
+		"major" : 2,
+		"minor" : 10
+	},
 	"compileGroups" : 
 	[
 		{
@@ -62,19 +67,19 @@
 			[
 				{
 					"backtrace" : 3,
-					"path" : "/home/danyarch/Projects/Masterbullshit/Godot_haptic_plugin/src"
+					"path" : "/home/dannyarchpower/Projects/EverythingElse/Godot_haptic_plugin/src"
 				},
 				{
 					"backtrace" : 3,
-					"path" : "/home/danyarch/Projects/Masterbullshit/Godot_haptic_plugin/include/glm-0.9.9.0"
+					"path" : "/home/dannyarchpower/Projects/EverythingElse/Godot_haptic_plugin/include/glm-0.9.9.0"
 				},
 				{
 					"backtrace" : 3,
-					"path" : "/home/danyarch/Projects/Masterbullshit/Godot_haptic_plugin/include/Eigen"
+					"path" : "/home/dannyarchpower/Projects/EverythingElse/Godot_haptic_plugin/include/Eigen"
 				},
 				{
 					"backtrace" : 3,
-					"path" : "/home/danyarch/Projects/Masterbullshit/Godot_haptic_plugin/include/CHAI3D"
+					"path" : "/home/dannyarchpower/Projects/EverythingElse/Godot_haptic_plugin/include/CHAI3D"
 				}
 			],
 			"language" : "CXX",
@@ -98,22 +103,37 @@
 		"commandFragments" : 
 		[
 			{
-				"fragment" : "-Wl,-rpath,/home/danyarch/Projects/Masterbullshit/Godot_haptic_plugin/lib",
+				"fragment" : "-shared",
+				"role" : "flags"
+			},
+			{
+				"fragment" : "-Wl,-rpath,/home/dannyarchpower/Projects/EverythingElse/Godot_haptic_plugin/lib",
 				"role" : "libraries"
 			},
 			{
 				"backtrace" : 2,
-				"fragment" : "/home/danyarch/Projects/Masterbullshit/Godot_haptic_plugin/lib/libchai3d.a",
+				"fragment" : "/home/dannyarchpower/Projects/EverythingElse/Godot_haptic_plugin/lib/libchai3d.a",
 				"role" : "libraries"
 			},
 			{
 				"backtrace" : 2,
-				"fragment" : "/home/danyarch/Projects/Masterbullshit/Godot_haptic_plugin/lib/libchai3d.so.3",
+				"fragment" : "/home/dannyarchpower/Projects/EverythingElse/Godot_haptic_plugin/lib/libchai3d.so.3",
 				"role" : "libraries"
 			}
 		],
 		"language" : "CXX"
 	},
+	"linkLibraries" : 
+	[
+		{
+			"backtrace" : 2,
+			"fragment" : "/home/dannyarchpower/Projects/EverythingElse/Godot_haptic_plugin/lib/libchai3d.a"
+		},
+		{
+			"backtrace" : 2,
+			"fragment" : "/home/dannyarchpower/Projects/EverythingElse/Godot_haptic_plugin/lib/libchai3d.so.3"
+		}
+	],
 	"name" : "Godot_Haptic_Plugin",
 	"nameOnDisk" : "libGodot_Haptic_Plugin.so",
 	"paths" : 

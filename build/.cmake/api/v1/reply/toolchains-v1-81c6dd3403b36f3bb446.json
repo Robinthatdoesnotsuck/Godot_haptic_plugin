@@ -10,13 +10,13 @@
 				{
 					"includeDirectories" : 
 					[
-						"/usr/lib/clang/20/include",
+						"/usr/lib/clang/22/include",
 						"/usr/local/include",
 						"/usr/include"
 					],
 					"linkDirectories" : 
 					[
-						"/usr/lib64/gcc/x86_64-pc-linux-gnu/15.1.1",
+						"/usr/lib64/gcc/x86_64-pc-linux-gnu/16.1.1",
 						"/usr/lib64",
 						"/lib64",
 						"/lib",
@@ -33,7 +33,7 @@
 					]
 				},
 				"path" : "/usr/bin/clang",
-				"version" : "20.1.8"
+				"version" : "22.1.5"
 			},
 			"language" : "C",
 			"sourceFileExtensions" : 
@@ -50,16 +50,16 @@
 				{
 					"includeDirectories" : 
 					[
-						"/usr/include/c++/15.1.1",
-						"/usr/include/c++/15.1.1/x86_64-pc-linux-gnu",
-						"/usr/include/c++/15.1.1/backward",
-						"/usr/lib/clang/20/include",
+						"/usr/include/c++/16.1.1",
+						"/usr/include/c++/16.1.1/x86_64-pc-linux-gnu",
+						"/usr/include/c++/16.1.1/backward",
+						"/usr/lib/clang/22/include",
 						"/usr/local/include",
 						"/usr/include"
 					],
 					"linkDirectories" : 
 					[
-						"/usr/lib64/gcc/x86_64-pc-linux-gnu/15.1.1",
+						"/usr/lib64/gcc/x86_64-pc-linux-gnu/16.1.1",
 						"/usr/lib64",
 						"/lib64",
 						"/lib",
@@ -78,7 +78,7 @@
 					]
 				},
 				"path" : "/usr/bin/clang++",
-				"version" : "20.1.8"
+				"version" : "22.1.5"
 			},
 			"language" : "CXX",
 			"sourceFileExtensions" : 
@@ -103,6 +103,6 @@
 	"version" : 
 	{
 		"major" : 1,
-		"minor" : 0
+		"minor" : 1
 	}
 }

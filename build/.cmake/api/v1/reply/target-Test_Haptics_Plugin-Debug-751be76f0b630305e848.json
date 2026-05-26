@@ -36,6 +36,18 @@
 			}
 		]
 	},
+	"codemodelVersion" : 
+	{
+		"major" : 2,
+		"minor" : 10
+	},
+	"compileDependencies" : 
+	[
+		{
+			"backtrace" : 2,
+			"id" : "Godot_Haptic_Plugin::@6890427a1f51a3e7e1df"
+		}
+	],
 	"compileGroups" : 
 	[
 		{
@@ -77,7 +89,7 @@
 				"role" : "flags"
 			},
 			{
-				"fragment" : "-Wl,-rpath,/home/danyarch/Projects/Masterbullshit/Godot_haptic_plugin/build",
+				"fragment" : "-Wl,-rpath,/home/dannyarchpower/Projects/EverythingElse/Godot_haptic_plugin/build",
 				"role" : "libraries"
 			},
 			{
@@ -88,6 +100,13 @@
 		],
 		"language" : "CXX"
 	},
+	"linkLibraries" : 
+	[
+		{
+			"backtrace" : 2,
+			"id" : "Godot_Haptic_Plugin::@6890427a1f51a3e7e1df"
+		}
+	],
 	"name" : "Test_Haptics_Plugin",
 	"nameOnDisk" : "Test_Haptics_Plugin",
 	"paths" : 
