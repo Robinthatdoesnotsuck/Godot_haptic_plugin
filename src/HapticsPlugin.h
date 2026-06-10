@@ -1,5 +1,6 @@
 #pragma once
-
+#include <thread>
+#include <atomic>
 #include <glm/glm.hpp> // glm::vec2, glm::mat4
 #include <glm/gtc/matrix_transform.hpp>  // glm::rotate, glm::translate
 #include <glm/gtx/transform.hpp> //
@@ -70,6 +71,9 @@ public:
 
 	// main haptics rendering loop
 	void UpdateHaptics(int);
+	std::thread* hapticThread;
+    std::atomic<bool> simulationRunning;
+	void hapticLoop();
 
 private:
 	// number of haptic devices detected
