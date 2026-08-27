@@ -5,12 +5,24 @@ HapticsPlugin::HapticsPlugin(void)
 	// initialize plugin
 	InitializeHapticDevices();
 	InitializeVariables();
+	simulationRunning = true;
+    hapticThread = new std::thread(&HapticsPlugin::hapticLoop, this);
 }
 
 
 HapticsPlugin::~HapticsPlugin(void)
 {
 
+}
+
+void HapticsPlugin::hapticLoop() {
+    while (simulationRunning) {
+        for (int i = 0; i < numHapticDevices; i++) {
+            UpdateHaptics(i);
+        }
+        // Precision sleep for ~1kHz frequency
+        std::this_thread::sleep_for(std::chrono::milliseconds(1));
+    }
 }
 
 void HapticsPlugin::InitializeHapticDevices(void)
@@ -61,7 +73,9 @@ void HapticsPlugin::InitializeVariables(void)
 }
 
 void HapticsPlugin::EndHapticDevices(void)
-{
+{	
+	simulationRunning = false;
+    if (hapticThread->joinable()) hapticThread->join();
 	// close haptic device
 	for (int i = 0; i<numHapticDevices; i++)
 	{
