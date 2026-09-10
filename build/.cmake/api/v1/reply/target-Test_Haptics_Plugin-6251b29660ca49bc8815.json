@@ -54,7 +54,7 @@
 			"compileCommandFragments" : 
 			[
 				{
-					"fragment" : "-g -std=gnu++11 -fvisibility=hidden -fvisibility-inlines-hidden"
+					"fragment" : "-std=gnu++11 -fvisibility=hidden -fvisibility-inlines-hidden"
 				}
 			],
 			"language" : "CXX",
@@ -85,11 +85,7 @@
 		"commandFragments" : 
 		[
 			{
-				"fragment" : "-g",
-				"role" : "flags"
-			},
-			{
-				"fragment" : "-Wl,-rpath,/home/dannyarchpower/Projects/EverythingElse/Godot_haptic_plugin/build",
+				"fragment" : "-Wl,-rpath,/home/danny/Projects/Masters/Godot_haptic_plugin/build",
 				"role" : "libraries"
 			},
 			{

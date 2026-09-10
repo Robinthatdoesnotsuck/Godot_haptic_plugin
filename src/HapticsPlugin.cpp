@@ -15,23 +15,31 @@ HapticsPlugin::~HapticsPlugin(void)
 
 void HapticsPlugin::InitializeHapticDevices(void)
 {
-	// create a haptic device handler
+	// Create a haptic device handler
 	handler = new cHapticDeviceHandler();
-	// get number of haptic devices
+
+	// Get total number of haptic devices (Falcon, Phantom Touch, etc.)
 	numHapticDevices = handler->getNumDevices();
-	// setup each haptic device
-	for (int i = 0; i<numHapticDevices; i++)
+
+	// Setup each haptic device
+	for (int i = 0; i < numHapticDevices; i++)
 	{
-		// get a handle to the first haptic device
+		// Get a handle to the device index
 		handler->getDevice(hapticDevice[i], i);
-		// open a connection to haptic device
-		hapticDevice[i]->open();
-		// calibrate device (if necessary)
-		hapticDevice[i]->calibrate();
-		// retrieve information about the current haptic device
-		info[i] = hapticDevice[i]->getSpecifications();
-		// if the device has a gripper, enable the gripper to simulate a user switch
-		hapticDevice[i]->setEnableGripperUserSwitch(true);
+
+		// Open communication with the device
+		if (hapticDevice[i]->open())
+		{
+			// Calibration: Required for Phantom Touch to home its encoders
+			// For Novint Falcon, this is a quick no-op.
+			hapticDevice[i]->calibrate();
+
+			// Retrieve hardware specifications
+			info[i] = hapticDevice[i]->getSpecifications();
+
+			// Enable virtual gripper switch if supported
+			hapticDevice[i]->setEnableGripperUserSwitch(true);
+		}
 	}
 }
 
@@ -217,25 +225,22 @@ void HapticsPlugin::SetHapticGripperFeedback(int numHapDev, double sentGripperFo
 
 void HapticsPlugin::UpdateHaptics(int numHapDev)
 {
+	if (!hapticDevice[numHapDev] || !hapticDevice[numHapDev]->isDeviceReady()) return;
+
 	/////////////////////////////////////////////////////////////////////
 	// READ HAPTIC DEVICE
 	/////////////////////////////////////////////////////////////////////
 
-	// read haptic device specifications
 	info[numHapDev] = hapticDevice[numHapDev]->getSpecifications();
-	// read position 
+
 	hapticDevice[numHapDev]->getPosition(position[numHapDev]);
-	// read orientation 
 	hapticDevice[numHapDev]->getRotation(rotation[numHapDev]);
-	// read gripper position
 	hapticDevice[numHapDev]->getGripperAngleRad(gripperAngle[numHapDev]);
-	// read linear velocity 
 	hapticDevice[numHapDev]->getLinearVelocity(linearVelocity[numHapDev]);
-	// read angular velocity
 	hapticDevice[numHapDev]->getAngularVelocity(angularVelocity[numHapDev]);
-	// read gripper angular velocity
 	hapticDevice[numHapDev]->getGripperAngularVelocity(gripperAngularVelocity[numHapDev]);
-	// read user-switch status
+
+	// Read switches (Phantom Touch styluses usually use button 0 and button 1)
 	hapticDevice[numHapDev]->getUserSwitch(0, button0[numHapDev]);
 	hapticDevice[numHapDev]->getUserSwitch(1, button1[numHapDev]);
 	hapticDevice[numHapDev]->getUserSwitch(2, button2[numHapDev]);
@@ -245,13 +250,13 @@ void HapticsPlugin::UpdateHaptics(int numHapDev)
 	// COMPUTE AND APPLY FORCES
 	/////////////////////////////////////////////////////////////////////
 
-	// send computed force, torque, and gripper force to haptic 
+	// Send forces back to device
 	hapticDevice[numHapDev]->setForceAndTorqueAndGripperForce(force[numHapDev], torque[numHapDev], gripperForce[numHapDev]);
 
-	// clear forces
+	// Reset force buffers
 	force[numHapDev] = cVector3d(0, 0, 0);
 	torque[numHapDev] = cVector3d(0, 0, 0);
-	gripperForce[numHapDev] = 0;
+	gripperForce[numHapDev] = 0.0;
 }
 
 /////////////////////////////////////////////////////////////////////
@@ -325,7 +330,8 @@ HAPTICS_PLUGIN void SetHapticsTorque(HapticsPlugin * hapticPlugin, int numHapDev
 {
 	cVector3d tempT = cVector3d(-sentTorque.z, sentTorque.x, sentTorque.y);
 
-	hapticPlugin->SetHapticForceFeedback(numHapDev, tempT);
+	// FIXED: Was calling SetHapticForceFeedback previously
+	hapticPlugin->SetHapticTorqueFeedback(numHapDev, tempT);
 }
 
 HAPTICS_PLUGIN void SetHapticsGripperForce(HapticsPlugin * hapticPlugin, int numHapDev, double sentGripperForce)

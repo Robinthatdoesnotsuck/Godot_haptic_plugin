@@ -7,7 +7,7 @@
 			[
 				{
 					"build" : ".",
-					"jsonFile" : "directory-.-Debug-fd6451d79dc282e2f566.json",
+					"jsonFile" : "directory-.-fd6451d79dc282e2f566.json",
 					"minimumCMakeVersion" : 
 					{
 						"string" : "3.10"
@@ -21,7 +21,7 @@
 					]
 				}
 			],
-			"name" : "Debug",
+			"name" : "",
 			"projects" : 
 			[
 				{
@@ -42,14 +42,14 @@
 				{
 					"directoryIndex" : 0,
 					"id" : "Godot_Haptic_Plugin::@6890427a1f51a3e7e1df",
-					"jsonFile" : "target-Godot_Haptic_Plugin-Debug-1eb8e72c7bc6a45f258c.json",
+					"jsonFile" : "target-Godot_Haptic_Plugin-facdb6a3b477d4fb8c79.json",
 					"name" : "Godot_Haptic_Plugin",
 					"projectIndex" : 0
 				},
 				{
 					"directoryIndex" : 0,
 					"id" : "Test_Haptics_Plugin::@6890427a1f51a3e7e1df",
-					"jsonFile" : "target-Test_Haptics_Plugin-Debug-751be76f0b630305e848.json",
+					"jsonFile" : "target-Test_Haptics_Plugin-6251b29660ca49bc8815.json",
 					"name" : "Test_Haptics_Plugin",
 					"projectIndex" : 0
 				}
@@ -59,8 +59,8 @@
 	"kind" : "codemodel",
 	"paths" : 
 	{
-		"build" : "/home/dannyarchpower/Projects/EverythingElse/Godot_haptic_plugin/build",
-		"source" : "/home/dannyarchpower/Projects/EverythingElse/Godot_haptic_plugin"
+		"build" : "/home/danny/Projects/Masters/Godot_haptic_plugin/build",
+		"source" : "/home/danny/Projects/Masters/Godot_haptic_plugin"
 	},
 	"version" : 
 	{
